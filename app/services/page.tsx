@@ -1,0 +1,6 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { services } from "@/data/services";
+export const metadata: Metadata = { title: "AI Marketing Services", description: "AI marketing consulting, automation, SEO and growth services." };
+export default function ServicesPage(){return <main className="shell py-20 sm:py-28"><p className="eyebrow">Services</p><h1 className="max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">Designed around the growth challenges that matter most.</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-slate-400">Choose a focused engagement or combine services into a marketing system built for your business.</p><div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{services.map(s=>{const Icon=s.icon;return <Link key={s.slug} href={`/services/${s.slug}`} className="card group p-7 transition hover:-translate-y-1 hover:border-blue-500"><Icon className="text-blue-400"/><h2 className="mt-6 text-xl font-bold">{s.title}</h2><p className="mt-3 text-sm leading-6 text-slate-400">{s.description}</p><span className="mt-6 block text-sm font-bold text-blue-400">Learn more <ArrowRight className="inline" size={16}/></span></Link>})}</div></main>}

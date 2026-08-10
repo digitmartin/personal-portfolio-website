@@ -1,0 +1,7 @@
+"use client";
+import Link from "next/link";
+import Image from "next/image";
+import { Menu, X } from "lucide-react";
+import { useState } from "react";
+const links = ["Home", "About", "Services", "Blog", "Contact"];
+export function Navbar() { const [open, setOpen] = useState(false); return <header className="sticky top-0 z-50 border-b border-slate-800/70 bg-ink/80 backdrop-blur-xl"><nav className="shell flex h-[74px] items-center justify-between"><Link href="/" aria-label="Digital Martin home" className="relative block h-14 w-40 overflow-hidden"><Image src="/digital-martin-logo.png" alt="Digital Martin" fill sizes="160px" className="scale-[2.5] object-contain" priority /></Link><div className="hidden items-center gap-7 md:flex">{links.map(x => <Link key={x} href={x === "Home" ? "/" : `/${x.toLowerCase()}`} className="text-sm text-slate-300 transition hover:text-white">{x}</Link>)}<Link href="/contact" className="rounded-lg bg-blue-500 px-4 py-2 text-sm font-bold transition hover:bg-blue-600">Book consultation</Link></div><button onClick={() => setOpen(!open)} aria-label="Toggle menu" className="rounded-lg p-2 md:hidden">{open ? <X /> : <Menu />}</button></nav>{open && <div className="shell border-t border-slate-800 py-4 md:hidden">{links.map(x => <Link onClick={() => setOpen(false)} key={x} href={x === "Home" ? "/" : `/${x.toLowerCase()}`} className="block py-3 text-slate-200">{x}</Link>)}<Link href="/contact" className="mt-2 block rounded-lg bg-blue-500 px-4 py-3 text-center font-bold">Book consultation</Link></div>}</header> }

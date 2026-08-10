@@ -1,0 +1,5 @@
+import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
+import { z } from "zod";
+const schema=z.object({name:z.string().min(2).max(120),email:z.string().email(),phone:z.string().max(40).optional(),business:z.string().max(120).optional(),service:z.string().max(100).optional(),message:z.string().min(10).max(3000)});
+export async function POST(req:Request){try{const data=schema.parse(await req.json());if(process.env.SMTP_HOST){const t=nodemailer.createTransport({host:process.env.SMTP_HOST,port:Number(process.env.SMTP_PORT||587),secure:false,auth:{user:process.env.SMTP_USER,pass:process.env.SMTP_PASS}});await t.sendMail({from:process.env.SMTP_USER,to:process.env.CONTACT_TO_EMAIL||"martinbaraily7@gmail.com",replyTo:data.email,subject:`Website enquiry: ${data.name}`,text:`Service: ${data.service}\nBusiness: ${data.business}\nPhone: ${data.phone}\n\n${data.message}`})}return NextResponse.json({ok:true})}catch{return NextResponse.json({error:"Invalid request"},{status:400})}}

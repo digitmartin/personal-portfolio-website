@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body { @apply bg-ink text-white antialiased; font-family: Arial, Helvetica, sans-serif; background-image: radial-gradient(circle at 75% 0%, rgba(37,99,235,.16), transparent 26rem), radial-gradient(circle at 0% 28%, rgba(16,185,129,.08), transparent 24rem); }
+::selection { @apply bg-blue-500 text-white; }
+.shell { @apply mx-auto w-full max-w-7xl px-6 lg:px-8; }
+.eyebrow { @apply mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-[.18em] text-blue-400; }
+.grid-glow { background-image: linear-gradient(rgba(148,163,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.07) 1px,transparent 1px); background-size: 42px 42px; mask-image: linear-gradient(to bottom,black,transparent); }
+.card { @apply rounded-2xl border border-slate-700/70 bg-slate-800/55 backdrop-blur-sm; }
