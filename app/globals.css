@@ -13,7 +13,3 @@ body { @apply bg-ink text-white antialiased; min-width: 320px; overflow-x: hidde
 button, a, input, select, textarea { touch-action: manipulation; }
 img, svg { max-width: 100%; }
 
-/* Keep content dense and easy to scan without crowding individual controls. */
-main > .shell { padding-top: 4rem !important; padding-bottom: 4rem !important; }
-main > section:not(:first-child), main > section > .shell { padding-top: 4rem !important; padding-bottom: 4rem !important; }
-@media (min-width: 640px) { main > .shell, main > section:not(:first-child), main > section > .shell { padding-top: 5rem !important; padding-bottom: 5rem !important; } }
