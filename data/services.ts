@@ -1,12 +1,9 @@
-import { BrainCircuit, ChartNoAxesCombined, FileText, Mail, Search, Share2, Sparkles, Target, WandSparkles } from "lucide-react";
+import { ChartNoAxesCombined, Mail, Share2, Target, WandSparkles } from "lucide-react";
+
 export const services = [
- { slug:"ai-marketing-strategy", title:"AI Marketing Strategy", icon: BrainCircuit, description:"A clear AI roadmap that turns scattered experiments into commercial advantage." },
- { slug:"marketing-automation", title:"Marketing Automation", icon: WandSparkles, description:"Connected workflows that nurture leads and keep your team focused on high-value work." },
- { slug:"content-marketing", title:"Content Marketing", icon: FileText, description:"A repeatable content engine with your expertise and audience at its center." },
- { slug:"seo-with-ai", title:"SEO with AI", icon: Search, description:"Search strategy built around real intent, strong content and measurable visibility." },
- { slug:"social-media-marketing", title:"Social Media Marketing", icon: Share2, description:"Smart creative systems that make consistent social presence sustainable." },
- { slug:"ai-business-consulting", title:"AI Business Consulting", icon: Sparkles, description:"Find the practical AI opportunities that improve how your business operates." },
- { slug:"lead-generation", title:"Lead Generation", icon: Target, description:"Capture, qualify and convert your next best customers with less friction." },
- { slug:"email-marketing-automation", title:"Email Marketing Automation", icon: Mail, description:"Personalised journeys that build trust well beyond the first click." },
- { slug:"prompt-engineering", title:"Prompt Engineering", icon: ChartNoAxesCombined, description:"Reliable prompt systems designed for real marketing teams and outcomes." }
+  { slug: "meta-ads-management", title: "Meta Ads Management", icon: ChartNoAxesCombined, description: "Performance-led Meta campaigns that reach the right audience and turn attention into measurable growth." },
+  { slug: "landing-page-funnel-development", title: "Landing Page & Funnel Development", icon: Target, description: "Focused landing pages and conversion funnels designed to guide qualified prospects toward action." },
+  { slug: "social-media-marketing", title: "Social Media Marketing", icon: Share2, description: "Smart creative systems that make consistent social presence sustainable." },
+  { slug: "email-marketing-automation", title: "Email Marketing & Automation", icon: Mail, description: "Personalised email journeys that build trust and convert interest long after the first click." },
+  { slug: "ai-powered-marketing-strategy", title: "AI-Powered Marketing Strategy", icon: WandSparkles, description: "A clear AI roadmap that turns scattered experiments into practical commercial advantage." }
 ];

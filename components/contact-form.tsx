@@ -16,7 +16,7 @@ export function ContactForm() {
     </div>
     <label className="mt-5 block text-sm font-semibold">Service interested in
       <select name="service" className={field}>
-        <option>AI Marketing Strategy</option><option>Marketing Automation</option><option>Content Marketing</option><option>SEO with AI</option><option>Social Media Marketing</option><option>AI Business Consulting</option><option>Lead Generation</option><option>Email Marketing Automation</option><option>Prompt Engineering</option><option>Other</option>
+        <option>Meta Ads Management</option><option>Landing Page &amp; Funnel Development</option><option>Social Media Marketing</option><option>Email Marketing &amp; Automation</option><option>AI-Powered Marketing Strategy</option><option>Other</option>
       </select>
     </label>
     <label className="mt-5 block text-sm font-semibold">Message<textarea required name="message" minLength={10} rows={5} className={field} /></label>
