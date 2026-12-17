@@ -7,6 +7,13 @@ import Script from "next/script";
 const measurementId = "G-4C9QJZKGJV";
 const consentKey = "digital-martin-analytics-consent";
 
+function initializeTag() {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", measurementId, { send_page_view: false });
+}
+
 declare global {
   interface Window {
     dataLayer: unknown[];
@@ -22,6 +29,7 @@ export function Analytics() {
 
   useEffect(() => {
     const stored = localStorage.getItem(consentKey);
+    if (stored === "granted") initializeTag();
     if (stored === "granted" || stored === "denied") setConsent(stored);
   }, []);
 
@@ -34,6 +42,7 @@ export function Analytics() {
   }, [loaded, consent, pathname]);
 
   function choose(value: "granted" | "denied") {
+    if (value === "granted") initializeTag();
     localStorage.setItem(consentKey, value);
     setConsent(value);
     setSettingsOpen(false);
@@ -45,10 +54,6 @@ export function Analytics() {
       src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
       strategy="afterInteractive"
       onLoad={() => {
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = (...args: unknown[]) => { window.dataLayer.push(args); };
-        window.gtag("js", new Date());
-        window.gtag("config", measurementId, { send_page_view: false });
         setLoaded(true);
       }}
     />}
