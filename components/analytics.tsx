@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
 
-const measurementId = "G-4C9QJZKGJV";
+const measurementId = "G-81YE0FN006";
 const consentKey = "digital-martin-analytics-consent";
 
 function initializeTag() {
