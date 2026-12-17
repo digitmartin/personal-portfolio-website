@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { Analytics } from "@/components/analytics";
 
 const siteUrl = "https://ai.digitalmartinn.com";
 
@@ -22,5 +23,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><Navbar />{children}<Footer /></body></html>;
+  return <html lang="en"><body><Navbar />{children}<Footer /><Analytics /></body></html>;
 }
