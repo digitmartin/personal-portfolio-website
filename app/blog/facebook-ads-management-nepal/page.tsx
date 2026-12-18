@@ -4,13 +4,15 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 const slug = "/blog/facebook-ads-management-nepal";
-const title = "Facebook Ads Management Nepal: Grow Your Business with AI-Powered Meta Ads";
-const description = "Learn how Facebook and Instagram Ads management can help Nepalese businesses plan campaigns, generate leads, manage budgets, and use AI to improve results.";
+const title = "Facebook Ads Management in Nepal: A Practical Guide";
+const description = "Explore Facebook Ads management in Nepal: campaign goals, budgets, lead tracking, common mistakes, and when professional support may help your business.";
 const published = "2026-12-18";
 
-export const metadata: Metadata = { title: "Facebook Ads Management Nepal | AI-Powered Meta Ads Guide", description, alternates: { canonical: slug }, openGraph: { type: "article", title, description, url: slug, publishedTime: published, authors: ["Dr. Martin Baraily"] } };
+export const metadata: Metadata = { title, description, alternates: { canonical: slug }, openGraph: { type: "article", title, description, url: slug, publishedTime: published, authors: ["Dr. Martin Baraily"] } };
 
-function inline(value: string) { return value.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s*]+)/g).filter(Boolean).map((part, index) => {
+function inline(value: string) { return value.split(/(\[[^\]]+\]\(https?:\/\/[^)]+\)|\[[^\]]+\]\(\/[^)]+\)|\*\*[^*]+\*\*|https?:\/\/[^\s*]+)/g).filter(Boolean).map((part, index) => {
+  const link = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+|\/[^)]+)\)$/);
+  if (link) return <a key={index} href={link[2]} className="text-blue-400 underline underline-offset-4 hover:text-blue-300">{link[1]}</a>;
   if (part.startsWith("**") && part.endsWith("**")) return <strong key={index} className="font-semibold text-white">{part.slice(2, -2)}</strong>;
   if (part.startsWith("https://") || part.startsWith("http://")) return <a key={index} href={part} className="text-blue-400 underline underline-offset-4 hover:text-blue-300">{part}</a>;
   return part;
