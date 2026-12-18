@@ -1,7 +1,23 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowRight, Check, ChevronDown, Sparkles } from "lucide-react";
 import { services } from "@/data/services";
 import { HeroPortrait } from "@/components/hero-portrait";
+
+export const metadata: Metadata = {
+  title: { absolute: "AI-Powered Digital Marketing Specialist in Nepal | Martinn" },
+  description: "Work with an AI-Powered Digital Marketing Specialist in Nepal. Digital Martinn helps small and medium businesses grow revenue in Nepal and worldwide.",
+};
+
+const homeSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Digital Martinn",
+  url: "https://ai.digitalmartinn.com",
+  description: "AI-powered digital marketing services for businesses in Nepal and worldwide.",
+  areaServed: ["Nepal", "Worldwide"],
+  founder: { "@type": "Person", name: "Martin Baraily" },
+};
 
 const faqs = [
   ["Who do you work with?", "I work with founders and marketing teams who want practical, measurable ways to grow."],
@@ -11,6 +27,7 @@ const faqs = [
 
 export default function Home() {
   return <main>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema) }} />
     <section className="relative overflow-hidden">
       <div className="grid-glow absolute inset-0 -z-10" />
       <div className="shell grid min-h-[600px] items-center gap-10 py-16 lg:grid-cols-[1.05fr_.95fr] lg:py-20">
